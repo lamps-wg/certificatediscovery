@@ -404,18 +404,8 @@ RelatedCertificateDescriptor ::= SEQUENCE {
    method in the Authority Information Access extension of the
    Referenced Certificate, as described in Section 4.2.2.1 of [RFC5280].
    It can also use certificates that it already has or that the protocol
-   provides.
-
-   This document does not specify how protocols convey the Referenced
-   Certificate or its certification path.  Some protocols carry a single
-   ordered list of certificates.  For example, in TLS 1.3 the first
-   certificate in the list is the certificate of the sender, and each
-   following certificate is expected to certify the one before it (see
-   Section 4.5.1 of [RFC9846]).  Adding a second certification path to
-   such a list can break path builders that rely on this order.
-   Protocol designers and implementers who use the mechanism in this
-   document need to consider how their protocol conveys more than one
-   certification path.
+   provides.  Mechanisms for conveying multiple certification paths are
+   protocol-specific and are out of scope for this document.
 
 7.  Certificate Issuance
 
@@ -578,10 +568,6 @@ RelatedCertificateDescriptor ::= SEQUENCE {
               <https://www.rfc-editor.org/rfc/rfc9763>.
 
 10.2.  Informative References
-
-   [RFC9846]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
-              Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
-              <https://www.rfc-editor.org/rfc/rfc9846>.
 
    [RFC9883]  Housley, R., "An Attribute for Statement of Possession of
               a Private Key", RFC 9883, DOI 10.17487/RFC9883, October

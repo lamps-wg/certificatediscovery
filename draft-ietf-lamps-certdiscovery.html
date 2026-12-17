@@ -1472,8 +1472,7 @@ id-ad-certDiscoverySelfLocation OBJECT IDENTIFIER ::= { id-ad TBD4 }
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-certification-path-of-the-r" class="section-name selfRef">Certification Path of the Referenced Certificate</a>
       </h2>
 <p id="section-6-1">The Referenced Certificate does not need to be issued by the same CA as the Current Certificate. It has its own certification path. That path is validated independently of the certification path of the Current Certificate, as required in <a href="#security-considerations" class="auto internal xref">Section 8</a>. The reference from the Current Certificate does not make the Current Certificate or its issuer part of the certification path of the Referenced Certificate.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">A relying party may need additional CA certificates to build the certification path of the Referenced Certificate. It can obtain them in the usual ways. For example, it can follow the caIssuers access method in the Authority Information Access extension of the Referenced Certificate, as described in Section 4.2.2.1 of <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>. It can also use certificates that it already has or that the protocol provides.<a href="#section-6-2" class="pilcrow">¶</a></p>
-<p id="section-6-3">This document does not specify how protocols convey the Referenced Certificate or its certification path. Some protocols carry a single ordered list of certificates. For example, in TLS 1.3 the first certificate in the list is the certificate of the sender, and each following certificate is expected to certify the one before it (see Section 4.5.1 of <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>). Adding a second certification path to such a list can break path builders that rely on this order. Protocol designers and implementers who use the mechanism in this document need to consider how their protocol conveys more than one certification path.<a href="#section-6-3" class="pilcrow">¶</a></p>
+<p id="section-6-2">A relying party may need additional CA certificates to build the certification path of the Referenced Certificate. It can obtain them in the usual ways. For example, it can follow the caIssuers access method in the Authority Information Access extension of the Referenced Certificate, as described in Section 4.2.2.1 of <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>. It can also use certificates that it already has or that the protocol provides. Mechanisms for conveying multiple certification paths are protocol-specific and are out of scope for this document.<a href="#section-6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="certificate-issuance">
@@ -1629,10 +1628,6 @@ id-ad-certDiscoverySelfLocation OBJECT IDENTIFIER ::= { id-ad TBD4 }
 <a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
-<dt id="RFC9846">[RFC9846]</dt>
-        <dd>
-<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 9846</span>, <span class="seriesInfo">DOI 10.17487/RFC9846</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9846">https://www.rfc-editor.org/rfc/rfc9846</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC9883">[RFC9883]</dt>
       <dd>
 <span class="refAuthor">Housley, R.</span>, <span class="refTitle">"An Attribute for Statement of Possession of a Private Key"</span>, <span class="seriesInfo">RFC 9883</span>, <span class="seriesInfo">DOI 10.17487/RFC9883</span>, <time datetime="2025-10" class="refDate">October 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9883">https://www.rfc-editor.org/rfc/rfc9883</a>&gt;</span>. </dd>
