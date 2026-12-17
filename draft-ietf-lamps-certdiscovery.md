@@ -253,9 +253,7 @@ Since this is merely a mechanism for discovering the existence of the Referenced
 
 The Referenced Certificate does not need to be issued by the same CA as the Current Certificate. It has its own certification path. That path is validated independently of the certification path of the Current Certificate, as required in {{security-considerations}}. The reference from the Current Certificate does not make the Current Certificate or its issuer part of the certification path of the Referenced Certificate.
 
-A relying party may need additional CA certificates to build the certification path of the Referenced Certificate. It can obtain them in the usual ways. For example, it can follow the caIssuers access method in the Authority Information Access extension of the Referenced Certificate, as described in Section 4.2.2.1 of {{RFC5280}}. It can also use certificates that it already has or that the protocol provides.
-
-This document does not specify how protocols convey the Referenced Certificate or its certification path. Some protocols carry a single ordered list of certificates. For example, in TLS 1.3 the first certificate in the list is the certificate of the sender, and each following certificate is expected to certify the one before it (see Section 4.5.1 of {{?RFC9846}}). Adding a second certification path to such a list can break path builders that rely on this order. Protocol designers and implementers who use the mechanism in this document need to consider how their protocol conveys more than one certification path.
+A relying party may need additional CA certificates to build the certification path of the Referenced Certificate. It can obtain them in the usual ways. For example, it can follow the caIssuers access method in the Authority Information Access extension of the Referenced Certificate, as described in Section 4.2.2.1 of {{RFC5280}}. It can also use certificates that it already has or that the protocol provides. Mechanisms for conveying multiple certification paths are protocol-specific and are out of scope for this document.
 
 # Certificate Issuance {#certificate-issuance}
 
