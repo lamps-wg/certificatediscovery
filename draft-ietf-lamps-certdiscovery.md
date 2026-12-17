@@ -257,10 +257,16 @@ A relying party may need additional CA certificates to build the certification p
 
 This document does not specify how protocols convey the Referenced Certificate or its certification path. Some protocols carry a single ordered list of certificates. For example, in TLS 1.3 the first certificate in the list is the certificate of the sender, and each following certificate is expected to certify the one before it (see Section 4.5.1 of {{?RFC9846}}). Adding a second certification path to such a list can break path builders that rely on this order. Protocol designers and implementers who use the mechanism in this document need to consider how their protocol conveys more than one certification path.
 
+# Certificate Issuance {#certificate-issuance}
+
+The enrollment protocol used to request a certificate that contains the certDiscovery access method is out of scope for this document. For example, a subscriber can include the access method in the extension request of its certification request, or the CA can add it based on the certificate profile. A CA might not be able to check a `byUri` URI at issuance time, because the Referenced Certificate might not exist yet. Whether the subscriber has to prove possession of the private key of the Referenced Certificate is a matter of CA policy. As one case, the Current Certificate and the Referenced Certificate can be the signature certificate and the key establishment certificate described in {{?RFC9883}}. In that case, the statement of possession defined in {{RFC9883}} can be appropriate.
+
 
 # Security Considerations {#security-considerations}
 
 Retrieval of the Referenced Certificate is not sufficient to consider the Referenced Certificate trustworthy. The certification path validation algorithm as defined in section 6 of {{RFC5280}} MUST be performed for the Referenced Certificate. A reference from a `RelatedCertificateDescriptor`, even in the presence of a `certHash` does not imply any form of endorsement or hierarchical relationship between the two certificates unless the mechanism in this draft is augmented with additional X.509v3 extensions or policies that specify those semantics.
+
+A reference does not show that the subscriber holds the private key of the Referenced Certificate, unless CA policy requires such proof at issuance (see {{certificate-issuance}}).
 
 The use of the self-reference can be used to provide a subject binding between the Current and Referenced Certificates even if their other data such as subject name or public key do not match. However, the procedure for validating subject equivalence MUST be defined by policy and be consistent with the policies of the issuing CA. As a result, validation of subject equivalence is out of scope of this document.
 
