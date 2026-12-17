@@ -155,10 +155,13 @@ Table of Contents
    For conciseness, this section defines several terms that are
    frequently used throughout this specification.
 
-   Current Certificate: the X.509 certificate currently being validated,
-   which contains an subjectInfoAccess extension with the certDiscovery
-   accessMethod pointing to a Referenced Certificate, and may also
-   contain a certDiscoverySelfLocation URI referencing itself.
+   Current Certificate: the X.509 certificate from which discovery
+   starts.  It contains a subjectInfoAccess extension with the
+   certDiscovery accessMethod pointing to a Referenced Certificate.  It
+   may also contain a certDiscoverySelfLocation URI referencing itself.
+   The term describes the role of the certificate in discovery.  It does
+   not imply that the certificate is valid.  A Current Certificate may
+   be expired, revoked, or otherwise unusable (see Section 5).
 
    Referenced Certificate: The X.509 certificate that is referenced by
    the Current Certificate in the subjectInfoAccess extension
@@ -313,7 +316,7 @@ RelatedCertificateDescriptor ::= SEQUENCE {
 3.3.  certHash
 
    The certHash field is intended primarily as a lookup value for
-   finding the referenced certificate in a repository indexed by
+   finding the Referenced Certificate in a repository indexed by
    certificate hash.  When present, it SHOULD also be used to confirm
    that the correct certificate was retrieved by hashing the retrieved
    certificate and comparing the hash value.  However, it SHOULD NOT be
