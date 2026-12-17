@@ -1331,7 +1331,7 @@ RelatedCertificateDescriptor ::= SEQUENCE {
                      method (WITH COMPONENTS { ..., byInclusion ABSENT }) })
 </pre><a href="#section-3-12" class="pilcrow">¶</a>
 </div>
-<p id="section-3-13">A certificate <span class="bcp14">MAY</span> have any number of <code>RelatedCertificateDescriptor</code> SIA <code>AccessDescriptions</code>.<a href="#section-3-13" class="pilcrow">¶</a></p>
+<p id="section-3-13">A certificate <span class="bcp14">MAY</span> contain any number of <code>id-ad-certDiscovery</code> <code>AccessDescription</code>s. Each instance describes a single Referenced Certificate. Different instances <span class="bcp14">MAY</span> describe different Referenced Certificates, or <span class="bcp14">MAY</span> describe the same Referenced Certificate using different discovery methods (for example, <code>byUri</code> alongside <code>byLocalPolicy</code>) or different URIs.<a href="#section-3-13" class="pilcrow">¶</a></p>
 <p id="section-3-14">Each component of the <code>RelatedCertificateDescriptor</code> is defined below.<a href="#section-3-14" class="pilcrow">¶</a></p>
 <div id="certdiscoverymethod">
 <section id="section-3.1">
