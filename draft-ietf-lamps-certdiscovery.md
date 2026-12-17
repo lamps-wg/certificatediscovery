@@ -85,7 +85,7 @@ The proposed method is designed to maximize compatibility with existing systems,
 
 For conciseness, this section defines several terms that are frequently used throughout this specification.
 
-Current Certificate: the X.509 certificate currently being validated, which contains an subjectInfoAccess extension with the certDiscovery accessMethod pointing to a Referenced Certificate, and may also contain a certDiscoverySelfLocation URI referencing itself.
+Current Certificate: the X.509 certificate from which discovery starts. It contains a subjectInfoAccess extension with the certDiscovery accessMethod pointing to a Referenced Certificate. It may also contain a certDiscoverySelfLocation URI referencing itself. The term describes the role of the certificate in discovery. It does not imply that the certificate is valid. A Current Certificate may be expired, revoked, or otherwise unusable (see {{unusable-current-certificate}}).
 
 Referenced Certificate: The X.509 certificate that is referenced by the Current Certificate in the subjectInfoAccess extension certDiscovery accessMethod.
 
@@ -207,7 +207,7 @@ If present, the `publicKeyAlgorithm` MUST match the `subjectPublicKeyInfo.algori
 
 ## certHash
 
-The `certHash` field is intended primarily as a lookup value for finding the referenced certificate in a repository indexed by certificate hash. When present, it SHOULD also be used to confirm that the correct certificate was retrieved by hashing the retrieved certificate and comparing the hash value. However, it SHOULD NOT be considered a security mechanism because, by itself, it does not convey any intention about why or for what purpose the two certificates are related.
+The `certHash` field is intended primarily as a lookup value for finding the Referenced Certificate in a repository indexed by certificate hash. When present, it SHOULD also be used to confirm that the correct certificate was retrieved by hashing the retrieved certificate and comparing the hash value. However, it SHOULD NOT be considered a security mechanism because, by itself, it does not convey any intention about why or for what purpose the two certificates are related.
 
 The `certHash` field uses the `RelatedCertificate` structure, which is defined in {{!RFC9763}} and simply contains the hash of a certificate.
 Recall its definition:
@@ -241,7 +241,7 @@ This access method indicates the URI {{!RFC3986}} where the Current Certificate 
 
 A certificate MAY have any number of `certDiscoverySelfLocation` SIA `AccessDescriptions`.
 
-# Expired, Revoked, or Untrusted Current Certificate
+# Expired, Revoked, or Untrusted Current Certificate {#unusable-current-certificate}
 
 In the case that the Current Certificate is unusable, for example because it is expired, revoked, does not chain to a trusted root, or for any other reason, the application MAY still follow the `RelatedCertificateDescriptor` to see if this yields a valid and usable certificate.
 
