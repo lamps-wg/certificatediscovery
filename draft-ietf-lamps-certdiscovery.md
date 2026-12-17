@@ -141,7 +141,12 @@ RelatedCertificateDescriptor ::= SEQUENCE {
                           OPTIONAL,
    publicKeyAlgorithm [1] AlgorithmIdentifier{PUBLIC-KEY, {...}} OPTIONAL,
    certHash [2] RelatedCertificate OPTIONAL
-}
+} (WITH COMPONENTS { method (WITH COMPONENTS { byInclusion PRESENT }),
+                     signatureAlgorithm ABSENT,
+                     publicKeyAlgorithm ABSENT,
+                     certHash ABSENT } |
+   WITH COMPONENTS { ...,
+                     method (WITH COMPONENTS { ..., byInclusion ABSENT }) })
 ~~~
 
 A certificate MAY have any number of `RelatedCertificateDescriptor` SIA `AccessDescriptions`.
@@ -354,7 +359,12 @@ CertDiscovery { iso(1) identified-organization(3) dod(6) internet(1)
                             OPTIONAL,
      publicKeyAlgorithm [1] AlgorithmIdentifier{PUBLIC-KEY, {...}} OPTIONAL,
      certHash [2] RelatedCertificate OPTIONAL
-   }
+   } (WITH COMPONENTS { method (WITH COMPONENTS { byInclusion PRESENT }),
+                        signatureAlgorithm ABSENT,
+                        publicKeyAlgorithm ABSENT,
+                        certHash ABSENT } |
+      WITH COMPONENTS { ...,
+                        method (WITH COMPONENTS { ..., byInclusion ABSENT }) })
 
    -- RelatedCertificate is defined in RFC 9763
 
