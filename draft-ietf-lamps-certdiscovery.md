@@ -149,7 +149,7 @@ RelatedCertificateDescriptor ::= SEQUENCE {
                      method (WITH COMPONENTS { ..., byInclusion ABSENT }) })
 ~~~
 
-A certificate MAY have any number of `RelatedCertificateDescriptor` SIA `AccessDescriptions`.
+A certificate MAY contain any number of `id-ad-certDiscovery` `AccessDescription`s. Each instance describes a single Referenced Certificate. Different instances MAY describe different Referenced Certificates, or MAY describe the same Referenced Certificate using different discovery methods (for example, `byUri` alongside `byLocalPolicy`) or different URIs.
 
 Each component of the `RelatedCertificateDescriptor` is defined below.
 
