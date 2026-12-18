@@ -5,13 +5,13 @@
 Network Working Group                                           T. Okubo
 Internet-Draft                              Penguin Securities Pte. Ltd.
 Intended status: Standards Track                              C. Bonnell
-Expires: 20 June 2027                          TurboLight Solutions, LLC
+Expires: 21 June 2027                          TurboLight Solutions, LLC
                                                                  J. Gray
                                                             M. Ounsworth
                                                                  Entrust
                                                                J. Mandel
                                                             AKAYLA, Inc.
-                                                        17 December 2026
+                                                        18 December 2026
 
 
               A Mechanism for X.509 Certificate Discovery
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -409,18 +409,19 @@ RelatedCertificateDescriptor ::= SEQUENCE {
 
 7.  Certificate Issuance
 
-   The enrollment protocol used to request a certificate that contains
-   the certDiscovery access method is out of scope for this document.
-   For example, a subscriber can include the access method in the
-   extension request of its certification request, or the CA can add it
-   based on the certificate profile.  A CA might not be able to check a
-   byUri URI at issuance time, because the Referenced Certificate might
-   not exist yet.  Whether the subscriber has to prove possession of the
-   private key of the Referenced Certificate is a matter of CA policy.
-   As one case, the Current Certificate and the Referenced Certificate
-   can be the signature certificate and the key establishment
-   certificate described in [RFC9883].  In that case, the statement of
-   possession defined in [RFC9883] can be appropriate.
+   In some cases, the issuance of a certificate that contains a
+   RelatedCertificateDescriptor may require modifications to the
+   enrollment flow.  For example, a subscriber may submit a pair of
+   certification requests for the simultaneous issuance of certificates
+   that reference each other.  Alternatively, a subscriber may indicate
+   during enrollment which existing certificate is the Referenced
+   Certificate.  In that case, the CA may require proof of possession of
+   the private key of the Referenced Certificate.  If the Referenced
+   Certificate is a signature certificate, the statement of possession
+   defined in [RFC9883] can serve this purpose.  The CA may also require
+   consent to the reference, signed with that private key.  These are
+   matters of CA policy.  Modifications to enrollment protocols to
+   support them are out of scope for this document.
 
 8.  Security Considerations
 
